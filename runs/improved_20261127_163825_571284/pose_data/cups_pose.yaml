@@ -1,0 +1,39 @@
+path: C:/Users/lucas/Downloads/cafe_project-20261118T022300Z-1-001/cafe_project/runs/improved_20261127_163825_571284/pose_data
+train: images/train
+val: images/val
+names:
+- red_plain
+- red_flower
+- red_bird
+- red_leaf
+- red_stripes
+- blue_plain
+- blue_flower
+- blue_bird
+- blue_leaf
+- blue_stripes
+- green_plain
+- green_flower
+- green_bird
+- green_leaf
+- green_stripes
+- yellow_plain
+- yellow_flower
+- yellow_bird
+- yellow_leaf
+- yellow_stripes
+- black_plain
+- black_flower
+- black_bird
+- black_leaf
+- black_stripes
+- white_plain
+- white_flower
+- white_bird
+- white_leaf
+- white_stripes
+kpt_shape:
+- 1
+- 3
+flip_idx:
+- 0
