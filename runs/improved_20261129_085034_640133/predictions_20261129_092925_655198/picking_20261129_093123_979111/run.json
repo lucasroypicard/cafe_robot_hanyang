@@ -1,0 +1,25 @@
+{
+  "model_name": "improved",
+  "split": "val",
+  "max_level": 3,
+  "views": [
+    "sw",
+    "se",
+    "ne",
+    "nw"
+  ],
+  "requests": 546,
+  "partial_run": false,
+  "checkpoint": "/content/drive/MyDrive/Colab Notebooks/cafe_project/weights/improved_cups.torchscript",
+  "use_wandb": false,
+  "dataset_indexes_sha256": {
+    "index.json": "8ab3d3b64f07ab7b12c7bf555850a6720ed58aff69890ed38803f2cce45ed474",
+    "L1.json": "bab284c5c14bec6e5107501641e9ed3eb69b0ea1659cf88fc8479c70fbc03312",
+    "L2.json": "01503791b9c8414e70988be6e43810d269f3edec579301c6ebfbe092cdbb922e",
+    "L3.json": "1cb4c50e4c8b08a4dc6df7299c30381f5a5a14ce809ee02f35bbf558ccb1f490"
+  },
+  "stage": "picking",
+  "robot_executed": true,
+  "prediction_dir": "/content/drive/MyDrive/Colab Notebooks/cafe_project/runs/improved_20261129_085034_640133/predictions_20261129_092925_655198",
+  "robot_workers": 2
+}

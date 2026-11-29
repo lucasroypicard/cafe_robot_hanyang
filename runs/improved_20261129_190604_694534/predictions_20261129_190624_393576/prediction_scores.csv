@@ -1,0 +1,4 @@
+level,requests,point_on_target,point_on_target_rate,reference_pairs,mean_reference_error_px,no_pick,model_errors
+L1,280,250,0.8928571428571429,198,7.336725608355586,27,0
+L2,216,160,0.7407407407407407,130,9.751869122924223,49,0
+L3,50,21,0.42,0,,21,0

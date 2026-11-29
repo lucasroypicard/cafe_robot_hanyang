@@ -1,0 +1,4 @@
+level,requests,successes,success_rate,model_errors,other_cup_lifted,pick_failed,no_pick
+L1,280,167,0.5964285714285714,14,47,52,0
+L2,216,98,0.4537037037037037,7,54,57,0
+L3,50,15,0.3,1,20,14,0
