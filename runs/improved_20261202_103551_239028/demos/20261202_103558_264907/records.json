@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "sample_id": "scene001/request02",
+      "scene_id": "scene001",
+      "request_id": "request02",
+      "level": "L3",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "prediction_seconds": 0.33162509999237955,
+      "success": false,
+      "outcome": "no_pick",
+      "robot": {
+        "metric": {
+          "success": false,
+          "reason": "insufficient_rise",
+          "reasons": [
+            "insufficient_rise",
+            "insufficient_clearance",
+            "no_gripper_contact",
+            "forbidden_contact",
+            "insufficient_terminal_hold"
+          ],
+          "terminal_hold_seconds": 0.0,
+          "required_hold_seconds": 1.0,
+          "max_rise_m": 1.0090603044105029e-07,
+          "sample_count": 301
+        },
+        "other_cup_final_rise_m": {
+          "2": 0.0005171653010638474,
+          "3": 0.0004917738191746387
+        },
+        "gripper_attachment_constraints": 0,
+        "render_style": "texture-free geometry; target outline in recorded frames"
+      },
+      "robot_seconds": 3.3235288000141736
+    }
+  ]
+}
