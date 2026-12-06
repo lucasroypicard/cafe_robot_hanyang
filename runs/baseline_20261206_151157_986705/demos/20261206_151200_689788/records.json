@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "sample_id": "scene001/request03",
+      "scene_id": "scene001",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw"
+      ],
+      "prediction": {
+        "selected_view": "sw",
+        "pixel_uv": [
+          232.67922973632812,
+          278.0035400390625
+        ],
+        "reference_observable_probability": 0.5349400639533997,
+        "status": "PICK",
+        "world_xyz_m": [
+          0.5032560564956073,
+          0.07157943221971952,
+          -6.589825811698091e-07
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.5032560662493623,
+            0.07157943822609661,
+            0.03599934101743523
+          ],
+          "quaternion_xyzw": [
+            0.7487403558392761,
+            -0.6628633943262173,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.5032560564956073,
+            0.07157943221971952,
+            -6.589825811698091e-07
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.5127957644827515,
+              -0.006534842330469535
+            ],
+            "radius_m": 0.04693982428793276,
+            "support_points": 125,
+            "sample_points": 175,
+            "mean_inlier_residual_m": 0.0019168471089723354
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.07841970000299625,
+      "success": false,
+      "outcome": "pick_failed",
+      "robot": {
+        "metric": {
+          "success": false,
+          "reason": "insufficient_rise",
+          "reasons": [
+            "insufficient_rise",
+            "insufficient_clearance",
+            "no_gripper_contact",
+            "forbidden_contact",
+            "insufficient_terminal_hold"
+          ],
+          "terminal_hold_seconds": 0.0,
+          "required_hold_seconds": 1.0,
+          "max_rise_m": 4.35413317172173e-07,
+          "sample_count": 1191
+        },
+        "other_cup_final_rise_m": {
+          "1": 0.0004552016424136107,
+          "3": 0.00049178448402213
+        },
+        "gripper_attachment_constraints": 0,
+        "render_style": "texture-free geometry; target outline in recorded frames"
+      },
+      "robot_seconds": 12.086627399999998
+    }
+  ]
+}
