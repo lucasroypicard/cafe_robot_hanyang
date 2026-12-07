@@ -1,0 +1,185 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headheight=12pt,headsep=25pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,booktabs,amsmath,graphicx,xcolor,nicefrac,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{8pt}
+\widowpenalty=10000 \clubpenalty=10000
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-1.6ex \@plus -0.5ex \@minus -.2ex}{0.9ex \@plus .2ex}{\large\bf\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-1.2ex \@plus -0.4ex \@minus -.2ex}{0.6ex \@plus .2ex}{\normalsize\bf\raggedright}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.0ex \@plus 0.3ex \@minus .2ex}{-1em}{\normalsize\bf}}
+\makeatother
+
+\begin{document}
+
+% ---- title block ----
+\begin{center}
+\rule{\textwidth}{4pt}\\[0.2in]
+{\LARGE\bf Multi-View Cup Picking for the Hanyang Café Robot:\\ Color Filtering, Marking Detection and Cross-View Matching\par}
+\vspace{0.1in}
+\rule{\textwidth}{1pt}\\[0.2in]
+{\bf Team 27}\quad Lucas ROY-PICARD \quad Yoann SUBLET\\
+Introduction to Computer Vision, Hanyang University
+\end{center}
+
+\begin{center}\begin{minipage}{0.88\textwidth}
+\begin{center}{\large\bf Abstract}\end{center}
+\vspace{-0.5ex}
+The café robot must pick a cup described by a color and a pattern (e.g. ``the green cup with a flower'') from a cluttered table. The provided baseline sees only the SW camera, so it confuses cups that look alike from that angle and cannot recover patterns or handles hidden by occlusion. We replace it with a four-view pipeline: a YOLO26 pose model detects cups and their handle keypoint, a second YOLO26 detector finds the four marking classes, and explicit rules filter cups by color, attach markings by box overlap, and associate cups across cameras in world coordinates using depth and calibration. A marking seen in one view can therefore select a cup whose handle is grasped from another view. On the 546 validation requests, stable lift success rises from 51.28\% to 71.98\% (+20.70 pp), with gains at every level (L1 +23.93, L2 +18.52, L3 +12.00 pp). Wrong-cup lifts drop from 121 to 17, while the main remaining failure is the 97 requests where the model declines to pick.
+\end{minipage}\end{center}
+
+\section{Introduction}
+Each request names a color (red, yellow, green, blue, black, white) and a pattern (flower, bird, leaf, stripes, or plain). The system receives RGB images, depth maps and calibration ($K$ and the camera-to-world transform $[R|t]$) from four fixed cameras (SW, SE, NE, NW) and must output a 3D grasp point that the shared PyBullet controller uses to lift the requested cup. Requests are grouped into three levels: L1, where the target is clearly visible from SW; L2, with look-alike cups; and L3, where occlusion can hide the target or its marking from SW. A successful pick means that the controller lifts and stably holds the requested cup. Our goal was to understand where the SW-only baseline breaks, formulate one hypothesis per failure, and build a four-view model that tests them.
+
+\section{Baseline analysis}
+\label{sec:baseline}
+We ran the provided pretrained baseline on 546 validation requests (L1: 280, L2: 216, L3: 50) using the shared robot controller.
+
+\paragraph{Baseline model.} A six-layer CNN receives the SW RGB image and 11 additional channels that one-hot encode the requested color (6) and pattern (5). Two strided convolutions reduce the resolution from $512\times512$ to $128\times128$, and the last three layers use dilation rates of 2, 4 and 8 to widen the receptive field. The network outputs a location heatmap, trained with cross-entropy against a Gaussian target ($\sigma=1.2$ heatmap pixels) centered on the reference grasp point, and a visibility score trained with binary cross-entropy (weight 0.25). At inference, the peak is refined by a probability-weighted average in a $5\times5$ window and back-projected to 3D with depth and calibration. The visibility score is not used to reject uncertain predictions: the baseline returns \texttt{NO\_PICK} only if the depth-based projection fails.
+
+\paragraph{Performance and failure modes.} The baseline lifts the requested cup in 59.64\% of L1, 45.37\% of L2 and only 30.00\% of L3 requests, and its pickup pixel lands inside the target cup mask in 353 of 546 cases (64.65\%). Of the 266 unsuccessful requests, 121 lifted another cup, 123 were failed picks, and 22 were interface errors caused by targets outside the public robot workspace. No request ended in \texttt{NO\_PICK}. Table~\ref{tab:results} gives these counts per level.
+
+\paragraph{Why it fails, per level.}
+\textbf{L1.} Although the target is visible from SW, 52 requests end in failed picks and 47 in wrong-cup lifts. The mean reference-point error is 55.61\,px, large compared with the size of a handle, suggesting that grasp localization is an important limitation. Figure~\ref{fig:matched_cases} (top row) shows a failed grasp on a plain white cup.
+\textbf{L2.} When two cups share a color, their distinguishing patterns can face away from SW, making the request ambiguous from one view. The baseline records 54 wrong-cup lifts, 57 failed picks and a mean reference-point error of 79.30\,px. Figure~\ref{fig:matched_cases} (middle row) shows it lifting the wrong blue cup when asked for the one with a flower.
+\textbf{L3.} The requested cup or its pattern may be hidden in SW. The baseline still commits to a prediction with incomplete evidence, giving 20 wrong-cup lifts out of 50 requests and a success rate of 30\%. Figure~\ref{fig:matched_cases} (bottom row) shows a wrong-cup lift for a green bird-pattern cup whose marking is hidden from SW but visible from SE.
+
+\paragraph{Problems to solve.} (P1) The baseline can confuse look-alike cups and does not explicitly check color and pattern. (P2) The pattern and handle may be visible in different views or hidden from SW. (P3) Imprecise grasp predictions can land on the table rather than the handle, so back-projection yields a point on the table instead of a valid grasp; predicted points may also be outside the robot workspace.
+
+\section{Hypotheses}
+\textbf{H1 (addresses P1).} Splitting the request into two explicit checks, a color test on the cup body and a dedicated marking detector whose boxes must substantially overlap the cup box, should sharply reduce wrong-cup picks, mostly in L2. Color covers most of the cup, while a marking is a small, local texture that a specialized detector can learn better than a single model reasoning about the whole request.
+
+\textbf{H2 (addresses P2).} Associating detections of the same physical cup across the four views in world coordinates lets one view confirm the pattern and another supply a visible handle. This should help L2 (the pattern may face SE or NE) and especially L3 (the target can be hidden from SW).
+
+\textbf{H3 (addresses P3).} Predicting the handle as a keypoint, selecting the most confident usable handle among matched views and rejecting points outside the workspace should give more precise grasp points, reducing failed picks and removing workspace errors at every level.
+
+\section{Final model pipeline}
+Rather than extending the baseline CNN, which directly predicts a grasp location from the request, we use YOLO26 to separate object detection from grasp selection: two models detect individual cups with their handles and identify markings, starting from pretrained weights. Intermediate predictions are easier to interpret, and individual cups can be matched across camera views. We retain the existing dataset preparation, request parsing, calibration, prediction interface and robot evaluation tools.
+
+
+\paragraph{Detectors and training.} A YOLO26n-pose model with a single class \texttt{cup} predicts a box and one handle keypoint with its own confidence; a YOLO26n detector predicts flower, bird, leaf and stripes boxes. Both process the four views as one batch and are exported to TorchScript (batch 4, 512\,px), so inference runs offline. The handle label is the dataset reference point when valid, otherwise the handle-mask pixel deep inside the mask (distance transform $\geq$ half its maximum) closest to the handle centroid; cups with an invisible handle keep keypoint visibility 0. The dataset gives no marking boxes, so we derive them: inside the eroded cup-body mask we keep pixels whose intensity differs by more than 13 from a mask-normalized Gaussian estimate of the local body brightness (darker prints on white cups, brighter otherwise), drop components under 4 pixels, and take the 2nd--98th coordinate percentiles as the box. Both models start from pretrained YOLO26n checkpoints and train on the TRAIN split of L1--L3 (up to 60 epochs, batch 92, 512\,px, seed 17, mosaic 0.25). Hue augmentation is disabled because color is part of the request.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2pt,text width=1.85cm,minimum height=0.8cm},
+  data/.style={box,fill=gray!10},
+  net/.style={box,fill=blue!10},
+  rule/.style={box,fill=orange!12},
+  arr/.style={-{Latex[length=1.5mm]},semithick}]
+\node[data,text width=1.3cm] (rgb) at (0.55,-0.65) {4 RGB views\\SW SE NE NW};
+\node[net] (pose) at (2.65,0) {YOLO26n-pose\\cup box + handle};
+\node[net] (det) at (2.65,-1.3) {YOLO26n\\marking boxes};
+\node[rule] (col) at (5.05,0) {\textbf{1} Color filter + duplicate removal};
+\node[rule] (geo) at (7.45,0) {\textbf{2} Depth$\to$world:\\cup center,\\handle XYZ};
+\node[rule] (assign) at (7.45,-1.3) {\textbf{3} Attach markings (containment)};
+\node[rule] (match) at (9.85,-0.65) {\textbf{4} Mutual-NN matching across views};
+\node[rule] (sel) at (12.25,-0.65) {\textbf{5} Pattern check, select handle};
+\node[data] (req) at (5.05,1.25) {Request:\\color, pattern};
+\node[data] (depth) at (7.45,1.25) {Depth, $K$, $[R|t]$};
+\node[data] (out) at (12.25,-1.95) {PICK (view, $uv$, XYZ) or NO\_PICK};
+\draw[arr] (rgb) -- (pose); \draw[arr] (rgb) -- (det);
+\draw[arr] (pose) -- (col); \draw[arr] (det) -- (assign);
+\draw[arr] (col) -- (geo); \draw[arr] (col.south) |- (assign.west);
+\draw[arr] (req) -- (col); \draw[arr] (depth) -- (geo);
+\draw[arr] (geo.east) -- (match.north west);
+\draw[arr] (assign.east) -- (match.south west);
+\draw[arr] (match) -- (sel); \draw[arr] (sel) -- (out);
+\draw[arr,dashed] (req.north) -- ++(0,0.25) -| (sel.north);
+\end{tikzpicture}
+\caption{Inference sequence. Blue: learned models applied to the four views as one batch. Orange: explicit processing steps (numbers refer to the steps below). Gray: inputs and outputs. Steps 2 and 4 fuse the views: every cup detection is placed in world coordinates so that detections of the same cup can share their marking and handle evidence.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Step 1: color filtering.} Each cup box (confidence $\geq 0.10$) is shrunk by 23\% per side so the crop is dominated by the cup body, then tested in HSV: chromatic colors need $\geq$30\% of pixels in a hue band with sufficient saturation and brightness; black and white use low-saturation thresholds with dark ($\geq$15\%) or bright ($\geq$45\%) pixel fractions. Duplicates (IoU $>0.65$) are removed. A cup survives even if its handle is hidden.
+
+\paragraph{Step 2: 3D cup and grasp estimation.} Using the baseline's back-projection, we take the 40th percentile of valid depth in a crop inset by 30\% per side and the median pixel within 1.5\,cm of that depth, then shift this surface point 3.4\,cm away from the camera horizontally to approximate the cup center. A handle keypoint becomes a 3D grasp point only if its confidence is $\geq 0.25$, it lies inside the cup box, its depth is valid and the point is inside the robot workspace.
+
+\paragraph{Step 3: marking assignment.} A marking (confidence $\geq 0.15$) is attached to a cup if its center lies in the cup box and at least 70\% of the \emph{marking} area overlaps it (the overlap is divided by the marking area, since the marking is much smaller than the cup). Ties go to the higher containment, then to the more central cup. Each cup keeps its highest-confidence marking.
+
+\paragraph{Step 4: cross-view matching.} Two detections from different views are compatible if their centers are within 4.8\,cm or their handles within 3.5\,cm (the smaller normalized distance is used). Starting from each cup, we add its nearest compatible detection from each other view only if that detection also picks the starting cup as its nearest neighbor (mutual nearest neighbors), which reduces matches between adjacent cups.
+
+\paragraph{Step 5: pattern verification and grasp selection.} A group is eligible for a patterned request if the requested marking was assigned in at least one of its views, and for a plain request if no marking was assigned in any view. Groups are ranked by (strongest requested-marking confidence, has a usable handle, number of matched views, handle score), and the grasp is the handle with the highest cup$\times$handle confidence in the group, in whichever view it comes from. If no group is eligible, or the winner has no usable handle depth, the model returns \texttt{NO\_PICK} instead of guessing.
+
+\section{Experimental results and discussion}
+Both models are evaluated on the same 546 validation requests with the existing evaluation tools and the same robot controller (Table~\ref{tab:results}, Figure~\ref{fig:results}). The improved model lifts 113 more requested cups and improves at every level. Request by request, both succeed on 230, only the improved model on 163, only the baseline on 50, and neither on 103.
+
+\begin{table}[H]
+\caption{Results per level on the same validation requests. Each cell gives baseline / improved counts; outcome categories are mutually exclusive.}
+\label{tab:results}
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Level & $n$ & Stable lifts & Change & Wrong cup & Failed pick & Workspace err. & \texttt{NO\_PICK} \\
+\midrule
+L1 & 280 & 167 / 234 & +23.93 pp & 47 / 3 & 52 / 16 & 14 / 0 & 0 / 27 \\
+L2 & 216 & 98 / 138 & +18.52 pp & 54 / 7 & 57 / 22 & 7 / 0 & 0 / 49 \\
+L3 & 50 & 15 / 21 & +12.00 pp & 20 / 7 & 14 / 1 & 1 / 0 & 0 / 21 \\
+\midrule
+Overall & 546 & 280 / 393 & +20.70 pp & 121 / 17 & 123 / 39 & 22 / 0 & 0 / 97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\textwidth]{report_figures/levels.pdf}\hfill
+\includegraphics[width=0.46\textwidth]{report_figures/outcomes.pdf}
+\caption{\textbf{Left:} stable lift success per level. \textbf{Right:} outcome of every request with the shared robot controller.}
+\label{fig:results}
+\end{figure}
+
+\paragraph{Failure causes.} Of the baseline's failed picks, insufficient lift height accounts for 122; the remaining L2 case fails the required holding duration. All 39 improved failed picks record insufficient lift height. For the improved model, no cup group matches the requested color and pattern in 25 L1, 48 L2 and 21 L3 requests, and 2 L1 and 1 L2 requests match a cup but lack a usable handle grasp. The saved records do not distinguish missed detections, incorrect color filtering and incorrect cross-view associations within the first category.
+
+\paragraph{Assessment of the hypotheses.} The evaluation compares two complete systems without ablations, so the results support the hypotheses collectively but do not isolate the contribution of each change.
+
+\textbf{H1.} Wrong-cup lifts fall from 121 to 17 (-86\%), and on-target pickup predictions rise from 353 to 431. Among the requests where a pick was attempted, the improved model lifts the requested cup in 87.5\% of cases (393/449, excluding 97 \texttt{NO\_PICK}), against 53.4\% for the baseline (280/524, excluding its 22 workspace errors). This supports H1, with abstentions as a trade-off. Contrary to our prediction, the reduction is not concentrated in L2: it is similar in L1 (47 to 3) and L2 (54 to 7), and smaller in L3 (20 to 7).
+
+\textbf{H2.} L2 gains 18.52 pp and L3 gains 12.00 pp, consistent with the expected benefit of additional views when the pattern or target is hidden from SW. This supports the direction of H2, but L3 improves less than anticipated and remains the weakest level (42\%): 21 of its 50 requests end in \texttt{NO\_PICK}, and missed markings are one plausible cause (Figure~\ref{fig:qual}). In L3 the on-target count only moves from 20 to 21 while lifts go from 15 to 21, consistent with better grasp selection on correctly identified cups.
+
+\textbf{H3.} Failed picks drop from 123 to 39 and workspace errors from 22 to 0, consistent with H3. Out-of-bounds points are rejected before output, although this check does not guarantee that the robot can reach or execute the grasp. The mean distance to the reference grasp point falls from 55.61 to 7.34\,px in L1 and from 79.30 to 9.75\,px in L2 (each model on its own eligible reference pairs in its selected view: 248/198 in L1 and 209/130 in L2; none in L3). More precise grasps may explain part of why L1, where identification was already easy, gains the most.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{report_figures/matched_cases.pdf}
+\caption{Matched validation cases reconstructed from the saved predictions and picking records. The baseline fails in each case, whereas the improved model stably lifts the requested cup. Cyan outlines are ground-truth target masks used only for visualization; magenta boxes and crosses are saved model predictions. The third column provides additional camera context, not detector output.}
+\label{fig:matched_cases}
+\end{figure}
+
+\paragraph{Matched examples.} In Figure~\ref{fig:matched_cases}, the L1 grasp moves closer to the white cup's handle, resolving a failed pick. In L2, the improved model selects the requested blue flower cup from NE instead of lifting a distractor. In L3, the bird marking is hidden from SW but visible from SE, and the improved model grasps the cup from NW. The saved records contain final cup boxes and grasps, but not the intermediate marking assignments or the views that supplied them.
+
+\paragraph{Remaining failures and limitations.} L1 improves the most, so multi-view reasoning did not trade easy cases for hard ones, but 50 requests solved by the baseline are lost. One possible reason is the conservative selection rule: a missed marking rejects a patterned cup and a spurious marking disqualifies a plain cup, producing \texttt{NO\_PICK} where the baseline picked correctly. Abstention is now the dominant failure (97 of 153 unsuccessful requests); Figure~\ref{fig:qual} shows a small, low-contrast marking missed despite successful cup detection. The generated marking labels may also miss faint prints or include specular highlights, the hand-tuned HSV bands, containment threshold and matching radii were set on validation data and may not transfer to new lighting or the private test set, and mutual nearest neighbors can fail for touching cups of the same color.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=1.75in]{report_figures/debug.png}\hspace{0.3in}
+\includegraphics[height=1.75in]{report_figures/robot.png}
+\caption{Remaining failure: white cup with a flower (\texttt{scene001/request02}). \textbf{Left:} raw detections before filtering (magenta: cups, cyan: markings). The flower on the green distractor is found in SW (0.78) and excluded by the color filter. The target white cup (cyan outline, \textbf{right}, from the validation label) is hidden behind the green cup in SW and its print is visible only in NE, where the cup is a low-confidence detection (0.29) that passes the 0.10 cutoff but its flower is not detected. The model returns \texttt{NO\_PICK}.}
+\label{fig:qual}
+\end{figure}
+
+\section{Conclusion}
+The baseline's errors reflect both imprecise grasp localization and the limits of a single view: look-alike cups whose pattern faces away from SW, and targets hidden by occlusion. Our full pipeline, which makes the request explicit (color filter plus a marking detector) and fuses the four views in world space, reduces wrong-cup lifts from 121 to 17 and reduces reference-point errors. Success rises from 51.28\% to 71.98\% overall and improves at every level. L3 remains the hardest level (42\%), although L2 has the most remaining failures in absolute terms (78 versus 29). Most remaining failures are now abstentions, 94 of them due to the absence of an eligible cup group. Manually correcting the generated marking labels and adding small, low-contrast or partially occluded examples could reduce these abstentions; crop-level pattern classification (e.g. CLIP similarity), combining marking confidence across views and a confidence-aware fallback are other directions.
+
+\vspace{0.5em}
+\hrule
+\section*{LLM usage statement}
+Our team directed the development of the improved system: identifying the baseline's limitations, formulating hypotheses, choosing the two-detector architecture, and refining the color filtering, marking assignment, cross-view matching and grasp selection strategies. We trained and evaluated the models, examined failure cases, and used validation results to guide revisions.
+
+OpenAI Codex assisted with implementation and debugging, including label generation and the inference rules, as well as analysis of saved results and project documentation. Claude (Anthropic) assisted with drafting the report and its figures from our notebook, design notes and evaluation outputs; Codex also assisted with technical review and revisions.
+
+We reviewed, tested and modified the assisted code and checked the reported results against the saved evaluations. The existing baseline, dataset and robot evaluation infrastructure were retained. Our contribution is the design, integration and experimental evaluation of the improved system, with LLM assistance in its implementation and documentation.
+
+\end{document}
