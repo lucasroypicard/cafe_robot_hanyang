@@ -1,0 +1,6 @@
+{
+  "max_level": 3,
+  "baseline_checkpoint": "weights/baseline.pth",
+  "improved_checkpoint_cups": "weights/improved_cups.torchscript",
+  "improved_checkpoint_markings": "weights/improved_markings.torchscript"
+}

@@ -1,0 +1,53 @@
+{
+  "sample_id": "scene001/request02",
+  "request": "Pick up the white cup with a flower pattern.",
+  "level": "L3",
+  "success": false,
+  "outcome": "no_pick",
+  "prediction": {
+    "status": "NO_PICK",
+    "reason": "No detected cup matched the requested color and marking."
+  },
+  "selected_example_only": true,
+  "output": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261130_110928_030028\\demos\\20261130_110930_032467",
+  "prediction_image": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261130_110928_030028\\demos\\20261130_110930_032467\\prediction.png",
+  "robot_gif": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261130_110928_030028\\demos\\20261130_110930_032467\\episodes\\scene001\\request02\\robot.gif",
+  "robot_start": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261130_110928_030028\\demos\\20261130_110930_032467\\episodes\\scene001\\request02\\robot_start.png",
+  "robot_final": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261130_110928_030028\\demos\\20261130_110930_032467\\episodes\\scene001\\request02\\robot_final.png",
+  "summary": {
+    "requests": 1,
+    "by_level": {
+      "L1": {
+        "requests": 0,
+        "successes": 0,
+        "success_rate": null,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      },
+      "L2": {
+        "requests": 0,
+        "successes": 0,
+        "success_rate": null,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      },
+      "L3": {
+        "requests": 1,
+        "successes": 0,
+        "success_rate": 0.0,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 1
+      }
+    },
+    "interface_valid_requests": 1,
+    "successes": 0,
+    "prediction_seconds": 0.3850527999966289,
+    "robot_seconds": 2.8039459999999963
+  }
+}

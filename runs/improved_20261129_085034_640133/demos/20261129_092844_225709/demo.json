@@ -1,0 +1,68 @@
+{
+  "sample_id": "scene001/request01",
+  "request": "Pick up the green cup with a flower pattern.",
+  "level": "L1",
+  "success": true,
+  "outcome": "success",
+  "prediction": {
+    "status": "PICK",
+    "selected_view": "sw",
+    "pixel_uv": [
+      466,
+      359
+    ],
+    "world_xyz_m": [
+      0.45298004643996753,
+      -0.31599059778531446,
+      0.05732762526396079
+    ],
+    "bbox_xyxy": [
+      365.352783203125,
+      270.548095703125,
+      476.1834716796875,
+      395.82720947265625
+    ]
+  },
+  "selected_example_only": true,
+  "output": "/content/drive/MyDrive/Colab Notebooks/cafe_project/runs/improved_20261129_085034_640133/demos/20261129_092844_225709",
+  "prediction_image": "/content/drive/MyDrive/Colab Notebooks/cafe_project/runs/improved_20261129_085034_640133/demos/20261129_092844_225709/prediction.png",
+  "robot_gif": "/content/drive/MyDrive/Colab Notebooks/cafe_project/runs/improved_20261129_085034_640133/demos/20261129_092844_225709/episodes/scene001/request01/robot.gif",
+  "robot_start": "/content/drive/MyDrive/Colab Notebooks/cafe_project/runs/improved_20261129_085034_640133/demos/20261129_092844_225709/episodes/scene001/request01/robot_start.png",
+  "robot_final": "/content/drive/MyDrive/Colab Notebooks/cafe_project/runs/improved_20261129_085034_640133/demos/20261129_092844_225709/episodes/scene001/request01/robot_final.png",
+  "summary": {
+    "requests": 1,
+    "by_level": {
+      "L1": {
+        "requests": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      },
+      "L2": {
+        "requests": 0,
+        "successes": 0,
+        "success_rate": null,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      },
+      "L3": {
+        "requests": 0,
+        "successes": 0,
+        "success_rate": null,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      }
+    },
+    "interface_valid_requests": 1,
+    "successes": 1,
+    "prediction_seconds": 4.056852413999877,
+    "robot_seconds": 33.36470140400024
+  }
+}

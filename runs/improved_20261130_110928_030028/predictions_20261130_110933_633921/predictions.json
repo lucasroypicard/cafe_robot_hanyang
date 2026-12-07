@@ -1,0 +1,2591 @@
+{
+  "complete": false,
+  "records": [
+    {
+      "sample_id": "scene001/request01",
+      "scene_id": "scene001",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          466,
+          359
+        ],
+        "world_xyz_m": [
+          0.45298004643996753,
+          -0.31599059778531446,
+          0.05732762526396079
+        ],
+        "bbox_xyxy": [
+          365.352783203125,
+          270.548095703125,
+          476.1834716796875,
+          395.82720947265625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.456816597028311,
+            -0.3171190312635709,
+            0.07173240213313577
+          ],
+          "quaternion_xyzw": [
+            -0.7133543173458146,
+            -0.70080355159209,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.45298004643996753,
+            -0.31599059778531446,
+            0.05732762526396079
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4580642570316152,
+              -0.24683450558717995
+            ],
+            "radius_m": 0.04145174314009009,
+            "support_points": 349,
+            "sample_points": 413,
+            "mean_inlier_residual_m": 0.0015045339509709731
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.19274169999698643
+    },
+    {
+      "sample_id": "scene001/request03",
+      "scene_id": "scene001",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          226,
+          274
+        ],
+        "world_xyz_m": [
+          0.4146789513069394,
+          -0.012092469927263871,
+          0.06226156169140046
+        ],
+        "bbox_xyxy": [
+          219.7933349609375,
+          217.17588806152344,
+          312.7098388671875,
+          303.45904541015625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.41466452410102944,
+            -0.0080925414959301,
+            0.06224247242904183
+          ],
+          "quaternion_xyzw": [
+            0.999987421657463,
+            -0.005015628261688262,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.4146789513069394,
+            -0.012092469927263871,
+            0.06226156169140046
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.5136705524318923,
+              -0.009085733841775419
+            ],
+            "radius_m": 0.04329344640468003,
+            "support_points": 303,
+            "sample_points": 387,
+            "mean_inlier_residual_m": 0.0018733319371627795
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1922463000009884
+    },
+    {
+      "sample_id": "scene004/request02",
+      "scene_id": "scene004",
+      "request_id": "request02",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "prediction_seconds": 0.18072859999665525
+    },
+    {
+      "sample_id": "scene004/request04",
+      "scene_id": "scene004",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          263,
+          277
+        ],
+        "world_xyz_m": [
+          0.4454840523952333,
+          0.02062518178328049,
+          0.05075737240153122
+        ],
+        "bbox_xyxy": [
+          152.52737426757812,
+          242.00811767578125,
+          269.5663757324219,
+          341.3544921875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.4457450291074342,
+            0.016679649813863214,
+            0.05015349440557915
+          ],
+          "quaternion_xyzw": [
+            -0.8185287926262714,
+            -0.574465504309683,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.4454840523952333,
+            0.02062518178328049,
+            0.05075737240153122
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4799405342167545,
+              0.11126963078153115
+            ],
+            "radius_m": 0.043443246999990213,
+            "support_points": 349,
+            "sample_points": 466,
+            "mean_inlier_residual_m": 0.0017445663774617488
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.16681070000049658
+    },
+    {
+      "sample_id": "scene004/request05",
+      "scene_id": "scene004",
+      "request_id": "request05",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          418,
+          266
+        ],
+        "world_xyz_m": [
+          0.3135662324867164,
+          -0.14164254385232522,
+          0.05706156053203454
+        ],
+        "bbox_xyxy": [
+          345.0037841796875,
+          209.11007690429688,
+          424.89202880859375,
+          297.052001953125
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.31315741394085284,
+            -0.1456212348388823,
+            0.07168993493920277
+          ],
+          "quaternion_xyzw": [
+            0.9999546025476566,
+            -0.009528527890405258,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.3135662324867164,
+            -0.14164254385232522,
+            0.05706156053203454
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.38320868241010353,
+              -0.146956387609972
+            ],
+            "radius_m": 0.04030031327285451,
+            "support_points": 288,
+            "sample_points": 333,
+            "mean_inlier_residual_m": 0.0017320634396439112
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17818149999948218
+    },
+    {
+      "sample_id": "scene006/request02",
+      "scene_id": "scene006",
+      "request_id": "request02",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          251,
+          300
+        ],
+        "world_xyz_m": [
+          0.38515739026181367,
+          0.10205182772069576,
+          0.06846231745800396
+        ],
+        "bbox_xyxy": [
+          160.21182250976562,
+          239.18902587890625,
+          264.1606140136719,
+          337.45025634765625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.38528407545059634,
+            0.09806068814528887,
+            0.06822831798671404
+          ],
+          "quaternion_xyzw": [
+            -0.9999676961292719,
+            -0.008037829179336388,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.38515739026181367,
+            0.10205182772069576,
+            0.06846231745800396
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4796381969624034,
+              0.09957763977925688
+            ],
+            "radius_m": 0.043388028523702604,
+            "support_points": 378,
+            "sample_points": 477,
+            "mean_inlier_residual_m": 0.0019766406171911437
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1769722000026377
+    },
+    {
+      "sample_id": "scene006/request03",
+      "scene_id": "scene006",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          223,
+          223
+        ],
+        "world_xyz_m": [
+          0.39751908387791324,
+          -0.15843944940198795,
+          0.05212606450099716
+        ],
+        "bbox_xyxy": [
+          159.22021484375,
+          191.14608764648438,
+          226.60435485839844,
+          262.3288879394531
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.39472261994405633,
+            -0.1612650806241345,
+            0.07160053511717662
+          ],
+          "quaternion_xyzw": [
+            0.9999991424580593,
+            -0.0013096118302661386,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.39751908387791324,
+            -0.15843944940198795,
+            0.05212606450099716
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4638261056911746,
+              -0.16144607857466875
+            ],
+            "radius_m": 0.041143548534573485,
+            "support_points": 242,
+            "sample_points": 279,
+            "mean_inlier_residual_m": 0.0016277730695951717
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17369670000334736
+    },
+    {
+      "sample_id": "scene011/request02",
+      "scene_id": "scene011",
+      "request_id": "request02",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "prediction_seconds": 0.164863999998488
+    },
+    {
+      "sample_id": "scene011/request03",
+      "scene_id": "scene011",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          223,
+          222
+        ],
+        "world_xyz_m": [
+          0.3973722613487706,
+          -0.15854677403652495,
+          0.05381059215078893
+        ],
+        "bbox_xyxy": [
+          159.47837829589844,
+          190.9213409423828,
+          226.81533813476562,
+          261.1969299316406
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.3944635244004881,
+            -0.16126931660822919,
+            0.07160053511717662
+          ],
+          "quaternion_xyzw": [
+            0.9999991882258286,
+            -0.0012741851058446145,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.3973722613487706,
+            -0.15854677403652495,
+            0.05381059215078893
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4638261056911746,
+              -0.16144607857466875
+            ],
+            "radius_m": 0.041143548534573485,
+            "support_points": 242,
+            "sample_points": 279,
+            "mean_inlier_residual_m": 0.0016277730695951717
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17519210000318708
+    },
+    {
+      "sample_id": "scene016/request05",
+      "scene_id": "scene016",
+      "request_id": "request05",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          398,
+          245
+        ],
+        "world_xyz_m": [
+          0.2821458633306557,
+          0.10123709900476768,
+          0.05338318210230342
+        ],
+        "bbox_xyxy": [
+          318.8603515625,
+          221.02151489257812,
+          400.31866455078125,
+          312.8199462890625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.280892335902471,
+            0.09744037513180324,
+            0.05326674834753057
+          ],
+          "quaternion_xyzw": [
+            -0.9999866880173466,
+            -0.005159824425118507,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.2821458633306557,
+            0.10123709900476768,
+            0.05338318210230342
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.38628429770048556,
+              0.09852802660578175
+            ],
+            "radius_m": 0.043267439285580175,
+            "support_points": 235,
+            "sample_points": 262,
+            "mean_inlier_residual_m": 0.001792964827346732
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17973060000076657
+    },
+    {
+      "sample_id": "scene019/request03",
+      "scene_id": "scene019",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          341,
+          201
+        ],
+        "world_xyz_m": [
+          0.16404967262634884,
+          -0.09267669237089404,
+          0.05349761182413815
+        ],
+        "bbox_xyxy": [
+          263.37152099609375,
+          174.38824462890625,
+          345.3563537597656,
+          242.6918182373047
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.16048644083791372,
+            -0.09449420139706104,
+            0.05349127449922797
+          ],
+          "quaternion_xyzw": [
+            0.9785284724254988,
+            -0.20611168975247338,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.16404967262634884,
+            -0.09267669237089404,
+            0.05349761182413815
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.2539510905368289,
+              -0.13569591845829465
+            ],
+            "radius_m": 0.041818363951832485,
+            "support_points": 187,
+            "sample_points": 239,
+            "mean_inlier_residual_m": 0.002015146260451904
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1808549999987008
+    },
+    {
+      "sample_id": "scene019/request04",
+      "scene_id": "scene019",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          175,
+          256
+        ],
+        "world_xyz_m": [
+          0.5270834606793482,
+          -0.1194982677596641,
+          0.04284489371070771
+        ],
+        "bbox_xyxy": [
+          78.78334045410156,
+          224.17449951171875,
+          184.47987365722656,
+          317.33013916015625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.524222003734902,
+            -0.12126560193885705,
+            0.04067957755500726
+          ],
+          "quaternion_xyzw": [
+            -0.9999335402575535,
+            -0.011528879737228449,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.5270834606793482,
+            -0.1194982677596641,
+            0.04284489371070771
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.620858184145494,
+              -0.11903694377643255
+            ],
+            "radius_m": 0.0439543659688312,
+            "support_points": 337,
+            "sample_points": 404,
+            "mean_inlier_residual_m": 0.0018509035876130913
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1806808999972418
+    },
+    {
+      "sample_id": "scene022/request01",
+      "scene_id": "scene022",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "prediction_seconds": 0.20601019999594428
+    },
+    {
+      "sample_id": "scene024/request01",
+      "scene_id": "scene024",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          107,
+          282
+        ],
+        "world_xyz_m": [
+          0.654542372076135,
+          -0.09416192159685022,
+          0.0519736563707196
+        ],
+        "bbox_xyxy": [
+          100.90531158447266,
+          246.0512237548828,
+          218.07774353027344,
+          349.614990234375
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6530874338227385,
+            -0.09787297893225758,
+            0.05164017753762386
+          ],
+          "quaternion_xyzw": [
+            -0.5600175943380999,
+            -0.828480714339065,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.654542372076135,
+            -0.09416192159685022,
+            0.0519736563707196
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.6150808895233757,
+              -0.0032617974216757398
+            ],
+            "radius_m": 0.043692033252605886,
+            "support_points": 312,
+            "sample_points": 392,
+            "mean_inlier_residual_m": 0.00191532163021166
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17617169999721227
+    },
+    {
+      "sample_id": "scene024/request03",
+      "scene_id": "scene024",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "Matched cup has no usable handle depth."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "Matched cup has no usable handle depth."
+      },
+      "prediction_seconds": 0.1692546000049333
+    },
+    {
+      "sample_id": "scene029/request03",
+      "scene_id": "scene029",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          243,
+          229
+        ],
+        "world_xyz_m": [
+          0.6169866174238121,
+          -0.10755841819083556,
+          0.04065920904955128
+        ],
+        "bbox_xyxy": [
+          188.48184204101562,
+          205.190673828125,
+          246.77301025390625,
+          264.713623046875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6207078623027749,
+            -0.10902498133275165,
+            0.04069831277784886
+          ],
+          "quaternion_xyzw": [
+            -0.6981461267652166,
+            -0.7159552958689015,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.6169866174238121,
+            -0.10755841819083556,
+            0.04065920904955128
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.6191320478055845,
+              -0.04647270636566287
+            ],
+            "radius_m": 0.03811158437239764,
+            "support_points": 106,
+            "sample_points": 169,
+            "mean_inlier_residual_m": 0.0017207570264826944
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17174060000252211
+    },
+    {
+      "sample_id": "scene030/request03",
+      "scene_id": "scene030",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "prediction_seconds": 0.17417169999680482
+    },
+    {
+      "sample_id": "scene031/request03",
+      "scene_id": "scene031",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          434,
+          345
+        ],
+        "world_xyz_m": [
+          0.45760993348625495,
+          -0.2797692840676749,
+          0.055261987194992146
+        ],
+        "bbox_xyxy": [
+          326.7431640625,
+          279.71356201171875,
+          443.0008544921875,
+          408.7245178222656
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.46159742816777355,
+            -0.2795989374583244,
+            0.07172038365026896
+          ],
+          "quaternion_xyzw": [
+            -0.39226489231602435,
+            -0.9198523002397168,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.45760993348625495,
+            -0.2797692840676749,
+            0.055261987194992146
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.41336165651064977,
+              -0.22931494901710825
+            ],
+            "radius_m": 0.04084880354868344,
+            "support_points": 369,
+            "sample_points": 427,
+            "mean_inlier_residual_m": 0.0017335646141509904
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17577819999860367
+    },
+    {
+      "sample_id": "scene043/request03",
+      "scene_id": "scene043",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          136,
+          215
+        ],
+        "world_xyz_m": [
+          0.49544840711161,
+          -0.26392525321280413,
+          0.0642432261690915
+        ],
+        "bbox_xyxy": [
+          133.85414123535156,
+          180.78326416015625,
+          187.1068115234375,
+          254.81243896484375
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.4916691349517564,
+            -0.2626731392165434,
+            0.06462963590256579
+          ],
+          "quaternion_xyzw": [
+            -0.2327846618322613,
+            -0.9725283035550378,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.49544840711161,
+            -0.26392525321280413,
+            0.0642432261690915
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.45989714573308527,
+              -0.24653884605972998
+            ],
+            "radius_m": 0.040848759798727555,
+            "support_points": 226,
+            "sample_points": 229,
+            "mean_inlier_residual_m": 0.0018156728206906788
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17443869999988237
+    },
+    {
+      "sample_id": "scene044/request01",
+      "scene_id": "scene044",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          395,
+          260
+        ],
+        "world_xyz_m": [
+          0.33988908730378986,
+          0.13204826230937966,
+          0.05589501135141117
+        ],
+        "bbox_xyxy": [
+          312.3803405761719,
+          237.8079833984375,
+          398.4259338378906,
+          336.52752685546875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.3373715844179009,
+            0.12898431816033204,
+            0.05641886769723268
+          ],
+          "quaternion_xyzw": [
+            -0.9999971000446686,
+            -0.002408298622079605,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.33988908730378986,
+            0.13204826230937966,
+            0.05589501135141117
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.43976066496931066,
+              0.12947748941407594
+            ],
+            "radius_m": 0.044152602439915783,
+            "support_points": 288,
+            "sample_points": 318,
+            "mean_inlier_residual_m": 0.0021977850434934647
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.22955050000018673
+    },
+    {
+      "sample_id": "scene051/request03",
+      "scene_id": "scene051",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          417,
+          265
+        ],
+        "world_xyz_m": [
+          0.6236856075970031,
+          -0.1637490750695041,
+          0.057062902762372636
+        ],
+        "bbox_xyxy": [
+          358.48333740234375,
+          203.31704711914062,
+          423.91680908203125,
+          292.0438232421875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6276419521137329,
+            -0.16317049051325472,
+            0.07169727326311352
+          ],
+          "quaternion_xyzw": [
+            -0.8367594148178448,
+            -0.5475707093277524,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.6236856075970031,
+            -0.1637490750695041,
+            0.057062902762372636
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.6566307585738718,
+              -0.09681449793068705
+            ],
+            "radius_m": 0.04220269699130637,
+            "support_points": 271,
+            "sample_points": 371,
+            "mean_inlier_residual_m": 0.001873107657416188
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.19021219999558525
+    },
+    {
+      "sample_id": "scene051/request04",
+      "scene_id": "scene051",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          388,
+          254
+        ],
+        "world_xyz_m": [
+          0.350718705031434,
+          -0.12489149342760697,
+          0.06849960632651148
+        ],
+        "bbox_xyxy": [
+          299.4222106933594,
+          208.0399932861328,
+          396.47869873046875,
+          289.360595703125
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.3510895488722774,
+            -0.12886063971952505,
+            0.06817043682752726
+          ],
+          "quaternion_xyzw": [
+            -0.9999974949551961,
+            -0.0022383215436111202,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.350718705031434,
+            -0.12489149342760697,
+            0.06849960632651148
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4479329651486633,
+              -0.12842710305141933
+            ],
+            "radius_m": 0.043739876370198,
+            "support_points": 315,
+            "sample_points": 462,
+            "mean_inlier_residual_m": 0.0019889552813100054
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1772101999958977
+    },
+    {
+      "sample_id": "scene051/request05",
+      "scene_id": "scene051",
+      "request_id": "request05",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          220,
+          282
+        ],
+        "world_xyz_m": [
+          0.41549923437855496,
+          0.0009075332627119792,
+          0.04635078175906554
+        ],
+        "bbox_xyxy": [
+          160.0123748779297,
+          231.6573486328125,
+          224.55072021484375,
+          307.71893310546875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.41906240787902443,
+            0.002720980972483352,
+            0.04622748532977014
+          ],
+          "quaternion_xyzw": [
+            -0.7012891243446927,
+            -0.7128769627894103,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.41549923437855496,
+            0.0009075332627119792,
+            0.04635078175906554
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.41800440093163327,
+              0.06727560399983736
+            ],
+            "radius_m": 0.036944915440186674,
+            "support_points": 149,
+            "sample_points": 436,
+            "mean_inlier_residual_m": 0.0007319353423337782
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17942999999650056
+    },
+    {
+      "sample_id": "scene064/request03",
+      "scene_id": "scene064",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          288,
+          292
+        ],
+        "world_xyz_m": [
+          0.4587905954297897,
+          -0.07917659077301298,
+          0.04473460632345666
+        ],
+        "bbox_xyxy": [
+          284.2596130371094,
+          264.4891357421875,
+          365.36212158203125,
+          312.43878173828125
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.4622239944323666,
+            -0.07713448056612508,
+            0.0449384621353148
+          ],
+          "quaternion_xyzw": [
+            0.7033326347760834,
+            -0.7108608899488932,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.4587905954297897,
+            -0.07917659077301298,
+            0.04473460632345666
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4615408391408423,
+              -0.14129851257847612
+            ],
+            "radius_m": 0.03559348666722149,
+            "support_points": 154,
+            "sample_points": 413,
+            "mean_inlier_residual_m": 0.001249416828918222
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17558920000010403
+    },
+    {
+      "sample_id": "scene066/request03",
+      "scene_id": "scene066",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          243,
+          228
+        ],
+        "world_xyz_m": [
+          0.6169871488485384,
+          -0.10757984894509443,
+          0.04242127596376166
+        ],
+        "bbox_xyxy": [
+          187.88661193847656,
+          204.8669891357422,
+          246.490478515625,
+          264.2366027832031
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6206943499064526,
+            -0.10907871391457796,
+            0.042521596048765986
+          ],
+          "quaternion_xyzw": [
+            -0.6982310715468364,
+            -0.7158724542308893,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.6169871488485384,
+            -0.10757984894509443,
+            0.04242127596376166
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.6191320478055845,
+              -0.04647270636566287
+            ],
+            "radius_m": 0.03811158437239764,
+            "support_points": 106,
+            "sample_points": 169,
+            "mean_inlier_residual_m": 0.0017207570264826944
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17430310000054305
+    },
+    {
+      "sample_id": "scene067/request02",
+      "scene_id": "scene067",
+      "request_id": "request02",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          223,
+          222
+        ],
+        "world_xyz_m": [
+          0.3973722613487706,
+          -0.15854677403652495,
+          0.05381059215078893
+        ],
+        "bbox_xyxy": [
+          158.98675537109375,
+          191.17254638671875,
+          226.40724182128906,
+          259.475341796875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.3944635244004881,
+            -0.16126931660822919,
+            0.07160053511717662
+          ],
+          "quaternion_xyzw": [
+            0.9999991882258286,
+            -0.0012741851058446145,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.3973722613487706,
+            -0.15854677403652495,
+            0.05381059215078893
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4638261056911746,
+              -0.16144607857466875
+            ],
+            "radius_m": 0.041143548534573485,
+            "support_points": 242,
+            "sample_points": 279,
+            "mean_inlier_residual_m": 0.0016277730695951717
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.18742310000379803
+    },
+    {
+      "sample_id": "scene067/request04",
+      "scene_id": "scene067",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          324,
+          226
+        ],
+        "world_xyz_m": [
+          0.2717982856665062,
+          -0.04603383988410947,
+          0.04350923215904989
+        ],
+        "bbox_xyxy": [
+          318.7304382324219,
+          187.5514373779297,
+          365.6921081542969,
+          246.47955322265625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.27046961938236325,
+            -0.049806054926005434,
+            0.04343824213809249
+          ],
+          "quaternion_xyzw": [
+            0.07131047895293818,
+            -0.9974541671633351,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.2717982856665062,
+            -0.04603383988410947,
+            0.04350923215904989
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.21069025003072442,
+              -0.05839751896542164
+            ],
+            "radius_m": 0.038056199244381486,
+            "support_points": 118,
+            "sample_points": 147,
+            "mean_inlier_residual_m": 0.0017395488798123491
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.18438769999920623
+    },
+    {
+      "sample_id": "scene069/request01",
+      "scene_id": "scene069",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "se",
+        "pixel_uv": [
+          419,
+          283
+        ],
+        "world_xyz_m": [
+          0.6604524037520286,
+          0.12299955074503299,
+          0.042843512013304386
+        ],
+        "bbox_xyxy": [
+          416.3099060058594,
+          233.65769958496094,
+          489.2002868652344,
+          311.1236267089844
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6579373163078434,
+            0.12610990733259364,
+            0.04284764073223411
+          ],
+          "quaternion_xyzw": [
+            -0.7990449596704828,
+            -0.6012712802264852,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.6604524037520286,
+            0.12299955074503299,
+            0.042843512013304386
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.675318665921161,
+              0.18641591083057724
+            ],
+            "radius_m": 0.03794124233952783,
+            "support_points": 178,
+            "sample_points": 286,
+            "mean_inlier_residual_m": 0.0016293965967118617
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.16112560000328813
+    },
+    {
+      "sample_id": "scene069/request03",
+      "scene_id": "scene069",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "se",
+        "pixel_uv": [
+          267,
+          222
+        ],
+        "world_xyz_m": [
+          0.37384482950097353,
+          0.13297457271459023,
+          0.05431502303304947
+        ],
+        "bbox_xyxy": [
+          266.4664306640625,
+          201.53244018554688,
+          349.58160400390625,
+          274.96466064453125
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.37336177560236034,
+            0.13694265076679565,
+            0.05445999027983412
+          ],
+          "quaternion_xyzw": [
+            0.9999359393135265,
+            -0.011318889926819491,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.37384482950097353,
+            0.13297457271459023,
+            0.05431502303304947
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.47514591467496065,
+              0.1346380409197532
+            ],
+            "radius_m": 0.04270603886675592,
+            "support_points": 216,
+            "sample_points": 270,
+            "mean_inlier_residual_m": 0.0017252801137265445
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1739841000016895
+    },
+    {
+      "sample_id": "scene069/request04",
+      "scene_id": "scene069",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          363,
+          346
+        ],
+        "world_xyz_m": [
+          0.4086696121187152,
+          -0.2272530137118745,
+          0.052509995368797135
+        ],
+        "bbox_xyxy": [
+          258.0025329589844,
+          267.57281494140625,
+          369.6091613769531,
+          389.1389465332031
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.4123204823263109,
+            -0.22561912368221224,
+            0.07172314845489187
+          ],
+          "quaternion_xyzw": [
+            -0.5593499804384481,
+            -0.8289316011490381,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.4086696121187152,
+            -0.2272530137118745,
+            0.052509995368797135
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.38627922925647384,
+              -0.16109436996435733
+            ],
+            "radius_m": 0.04058216040247469,
+            "support_points": 375,
+            "sample_points": 432,
+            "mean_inlier_residual_m": 0.0016108653526489718
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.16066879999561934
+    },
+    {
+      "sample_id": "scene080/request01",
+      "scene_id": "scene080",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          336,
+          216
+        ],
+        "world_xyz_m": [
+          0.5271417687663721,
+          -0.24153976382665288,
+          0.05292277731588374
+        ],
+        "bbox_xyxy": [
+          252.51492309570312,
+          187.98385620117188,
+          342.5422668457031,
+          260.8135070800781
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.5278168161032556,
+            -0.24548162114066646,
+            0.05300070041210069
+          ],
+          "quaternion_xyzw": [
+            -0.8400073049705788,
+            -0.5425750893618918,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.5271417687663721,
+            -0.24153976382665288,
+            0.05292277731588374
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.5698765102700866,
+              -0.15225069660004942
+            ],
+            "radius_m": 0.04436035428033767,
+            "support_points": 213,
+            "sample_points": 278,
+            "mean_inlier_residual_m": 0.001883495081093899
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1647272999980487
+    },
+    {
+      "sample_id": "scene080/request03",
+      "scene_id": "scene080",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "ne",
+        "pixel_uv": [
+          319,
+          309
+        ],
+        "world_xyz_m": [
+          0.5087519286852654,
+          0.13537029563927744,
+          0.044591981422999805
+        ],
+        "bbox_xyxy": [
+          315.33984375,
+          251.3416290283203,
+          385.10479736328125,
+          334.25592041015625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.5066479099856795,
+            0.1319693255791386,
+            0.044511309483439364
+          ],
+          "quaternion_xyzw": [
+            -0.009037614060392067,
+            -0.9999591599320922,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.5087519286852654,
+            0.13537029563927744,
+            0.044591981422999805
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.44294774879385046,
+              0.13312086161236175
+            ],
+            "radius_m": 0.03582055703240543,
+            "support_points": 171,
+            "sample_points": 507,
+            "mean_inlier_residual_m": 0.0010916879822704154
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.169837200002803
+    },
+    {
+      "sample_id": "scene080/request04",
+      "scene_id": "scene080",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          364,
+          297
+        ],
+        "world_xyz_m": [
+          0.29967437451208934,
+          0.004240872196931866,
+          0.0678448939249724
+        ],
+        "bbox_xyxy": [
+          264.82666015625,
+          238.35775756835938,
+          379.0556640625,
+          335.88037109375
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.29927939332490144,
+            0.00029547732907660683,
+            0.06837200795292937
+          ],
+          "quaternion_xyzw": [
+            -0.9999844564483534,
+            -0.005575559316445281,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.29967437451208934,
+            0.004240872196931866,
+            0.0678448939249724
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.3911853495072148,
+              0.0013203793416345297
+            ],
+            "radius_m": 0.044478272149801816,
+            "support_points": 377,
+            "sample_points": 484,
+            "mean_inlier_residual_m": 0.001925066931932869
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.16672929999913322
+    },
+    {
+      "sample_id": "scene088/request01",
+      "scene_id": "scene088",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "NO_PICK",
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "conversion": {
+        "status": "no_pick",
+        "command": null,
+        "reason": "No detected cup matched the requested color and marking."
+      },
+      "prediction_seconds": 0.16548940000211587
+    },
+    {
+      "sample_id": "scene088/request03",
+      "scene_id": "scene088",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "se",
+        "pixel_uv": [
+          97,
+          284
+        ],
+        "world_xyz_m": [
+          0.3885194966420531,
+          -0.1900670669596427,
+          0.05529518907912351
+        ],
+        "bbox_xyxy": [
+          50.826515197753906,
+          216.02713012695312,
+          121.4122085571289,
+          310.2599182128906
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.3848306167956248,
+            -0.1885536503134374,
+            0.0716565315150575
+          ],
+          "quaternion_xyzw": [
+            -0.19051995008086292,
+            -0.9816833240007623,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.3885194966420531,
+            -0.1900670669596427,
+            0.05529518907912351
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.31851347053163054,
+              -0.16180520197271614
+            ],
+            "radius_m": 0.039480143048191405,
+            "support_points": 284,
+            "sample_points": 349,
+            "mean_inlier_residual_m": 0.001993226037807972
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.19488339999952586
+    },
+    {
+      "sample_id": "scene089/request01",
+      "scene_id": "scene089",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          138,
+          313
+        ],
+        "world_xyz_m": [
+          0.2856752741450075,
+          -0.00468674790854684,
+          0.052606094060126785
+        ],
+        "bbox_xyxy": [
+          134.70022583007812,
+          239.68504333496094,
+          247.62705993652344,
+          335.3324279785156
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.287713632381886,
+            -0.0012473136772648274,
+            0.05273014190103907
+          ],
+          "quaternion_xyzw": [
+            0.9999752261036573,
+            -0.007038975702433549,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.2856752741450075,
+            -0.00468674790854684,
+            0.052606094060126785
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.392105430171252,
+              -0.0027170455674688093
+            ],
+            "radius_m": 0.04411474168715889,
+            "support_points": 311,
+            "sample_points": 413,
+            "mean_inlier_residual_m": 0.001886781486844188
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1661420999953407
+    },
+    {
+      "sample_id": "scene089/request03",
+      "scene_id": "scene089",
+      "request_id": "request03",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          339,
+          216
+        ],
+        "world_xyz_m": [
+          0.5223738089090763,
+          -0.2435914249114156,
+          0.053570038459892944
+        ],
+        "bbox_xyxy": [
+          252.887451171875,
+          187.75631713867188,
+          342.0422058105469,
+          259.14605712890625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.5254709757649769,
+            -0.24612234655268864,
+            0.053614682747842486
+          ],
+          "quaternion_xyzw": [
+            -0.8403817475321294,
+            -0.5419949431635357,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.5223738089090763,
+            -0.2435914249114156,
+            0.053570038459892944
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.568333527577967,
+              -0.15146074474250837
+            ],
+            "radius_m": 0.04337199078072445,
+            "support_points": 194,
+            "sample_points": 261,
+            "mean_inlier_residual_m": 0.0017150995355529072
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.17702439999993658
+    },
+    {
+      "sample_id": "scene089/request04",
+      "scene_id": "scene089",
+      "request_id": "request04",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          277,
+          220
+        ],
+        "world_xyz_m": [
+          0.6270387621903113,
+          0.09678119242050764,
+          0.05665298930290791
+        ],
+        "bbox_xyxy": [
+          221.9211883544922,
+          175.12786865234375,
+          280.9134216308594,
+          247.15594482421875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6302262813741307,
+            0.09919117225761338,
+            0.07159191309219305
+          ],
+          "quaternion_xyzw": [
+            -0.7125133590077105,
+            -0.701658544618071,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.6270387621903113,
+            0.09678119242050764,
+            0.05665298930290791
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.6313182376564274,
+              0.17031734994166672
+            ],
+            "radius_m": 0.040910664968123726,
+            "support_points": 222,
+            "sample_points": 272,
+            "mean_inlier_residual_m": 0.0014881508646472645
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.16080420000071172
+    },
+    {
+      "sample_id": "scene090/request01",
+      "scene_id": "scene090",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "nw",
+        "pixel_uv": [
+          333,
+          329
+        ],
+        "world_xyz_m": [
+          0.30303942007168483,
+          0.05561529157600503,
+          0.04543663121123459
+        ],
+        "bbox_xyxy": [
+          238.24691772460938,
+          291.2144470214844,
+          336.84552001953125,
+          393.3195495605469
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.30663442210332137,
+            0.053862585523374584,
+            0.045499733395044935
+          ],
+          "quaternion_xyzw": [
+            -0.8244984691245577,
+            -0.5658641837148388,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.30303942007168483,
+            0.05561529157600503,
+            0.04543663121123459
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.32932070425939414,
+              0.11273084498575116
+            ],
+            "radius_m": 0.03676418614281823,
+            "support_points": 173,
+            "sample_points": 360,
+            "mean_inlier_residual_m": 0.0013087395592921113
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.16703319999942323
+    },
+    {
+      "sample_id": "scene093/request02",
+      "scene_id": "scene093",
+      "request_id": "request02",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "se",
+        "pixel_uv": [
+          210,
+          424
+        ],
+        "world_xyz_m": [
+          0.7013065259399958,
+          -0.272124728796572,
+          0.06637189881151395
+        ],
+        "bbox_xyxy": [
+          200.58531188964844,
+          319.516845703125,
+          321.3600158691406,
+          470.62451171875
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.6973842252364623,
+            -0.27134311887689655,
+            0.06630375833510119
+          ],
+          "quaternion_xyzw": [
+            -0.6940318673786887,
+            -0.7199442805265212,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.7013065259399958,
+            -0.272124728796572,
+            0.06637189881151395
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.6948331985672543,
+              -0.20176489319433166
+            ],
+            "radius_m": 0.04105345745879595,
+            "support_points": 431,
+            "sample_points": 507,
+            "mean_inlier_residual_m": 0.0018192345790704902
+          },
+          "private_information_used": false,
+          "rim_raise_applied": false
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 0.1715184999993653
+    }
+  ]
+}

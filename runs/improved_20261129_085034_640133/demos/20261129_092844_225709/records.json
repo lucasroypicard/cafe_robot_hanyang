@@ -1,0 +1,96 @@
+{
+  "records": [
+    {
+      "sample_id": "scene001/request01",
+      "scene_id": "scene001",
+      "request_id": "request01",
+      "level": "L1",
+      "split": "val",
+      "allowed_views": [
+        "sw",
+        "se",
+        "ne",
+        "nw"
+      ],
+      "prediction": {
+        "status": "PICK",
+        "selected_view": "sw",
+        "pixel_uv": [
+          466,
+          359
+        ],
+        "world_xyz_m": [
+          0.45298004643996753,
+          -0.31599059778531446,
+          0.05732762526396079
+        ],
+        "bbox_xyxy": [
+          365.352783203125,
+          270.548095703125,
+          476.1834716796875,
+          395.82720947265625
+        ]
+      },
+      "conversion": {
+        "status": "attempted",
+        "command": {
+          "position_world": [
+            0.456816597028311,
+            -0.3171190312635709,
+            0.07173240213313577
+          ],
+          "quaternion_xyzw": [
+            -0.7133543173458146,
+            -0.70080355159209,
+            0.0,
+            0.0
+          ],
+          "opening_m": 0.08,
+          "approach_distance_m": 0.16
+        },
+        "adapter_details": {
+          "student_world_point_used": [
+            0.45298004643996753,
+            -0.31599059778531446,
+            0.05732762526396079
+          ],
+          "surface_offset_m": 0.004,
+          "circle_fit": {
+            "centre_xy_m": [
+              0.4580642570316152,
+              -0.24683450558717995
+            ],
+            "radius_m": 0.04145174314009009,
+            "support_points": 349,
+            "sample_points": 413,
+            "mean_inlier_residual_m": 0.0015045339509709731
+          },
+          "private_information_used": false,
+          "rim_raise_applied": true
+        },
+        "reason": "student_world_point_with_shared_pose_policy"
+      },
+      "prediction_seconds": 4.056852413999877,
+      "success": true,
+      "outcome": "success",
+      "robot": {
+        "metric": {
+          "success": true,
+          "reason": "stable_lift",
+          "reasons": [],
+          "terminal_hold_seconds": 1.4,
+          "required_hold_seconds": 1.0,
+          "max_rise_m": 0.2398598195014155,
+          "sample_count": 1191
+        },
+        "other_cup_final_rise_m": {
+          "1": 0.00045515676048817066,
+          "2": 0.000517285518792307
+        },
+        "gripper_attachment_constraints": 0,
+        "render_style": "texture-free geometry; target outline in recorded frames"
+      },
+      "robot_seconds": 33.36470140400024
+    }
+  ]
+}

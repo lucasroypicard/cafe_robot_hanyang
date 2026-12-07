@@ -1,0 +1,38 @@
+{
+  "requests": 546,
+  "by_level": {
+    "L1": {
+      "requests": 280,
+      "successes": 234,
+      "success_rate": 0.8357142857142857,
+      "model_errors": 0,
+      "other_cup_lifted": 3,
+      "pick_failed": 16,
+      "no_pick": 27
+    },
+    "L2": {
+      "requests": 216,
+      "successes": 138,
+      "success_rate": 0.6388888888888888,
+      "model_errors": 0,
+      "other_cup_lifted": 7,
+      "pick_failed": 22,
+      "no_pick": 49
+    },
+    "L3": {
+      "requests": 50,
+      "successes": 21,
+      "success_rate": 0.42,
+      "model_errors": 0,
+      "other_cup_lifted": 7,
+      "pick_failed": 1,
+      "no_pick": 21
+    }
+  },
+  "interface_valid_requests": 546,
+  "successes": 393,
+  "prediction_seconds": 52.46874760499804,
+  "robot_seconds": 2784.8858141150035,
+  "robot_wall_seconds": 1394.5849827989996,
+  "robot_workers": 2
+}

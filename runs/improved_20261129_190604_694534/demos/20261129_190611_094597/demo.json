@@ -1,0 +1,68 @@
+{
+  "sample_id": "scene105/request03",
+  "request": "Pick up the green cup with stripes.",
+  "level": "L1",
+  "success": true,
+  "outcome": "success",
+  "prediction": {
+    "status": "PICK",
+    "selected_view": "sw",
+    "pixel_uv": [
+      102,
+      360
+    ],
+    "world_xyz_m": [
+      0.20217914796850014,
+      -0.06775143346010709,
+      0.05737196202178829
+    ],
+    "bbox_xyxy": [
+      95.82145690917969,
+      271.65997314453125,
+      203.37738037109375,
+      396.4074401855469
+    ]
+  },
+  "selected_example_only": true,
+  "output": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261129_190604_694534\\demos\\20261129_190611_094597",
+  "prediction_image": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261129_190604_694534\\demos\\20261129_190611_094597\\prediction.png",
+  "robot_gif": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261129_190604_694534\\demos\\20261129_190611_094597\\episodes\\scene105\\request03\\robot.gif",
+  "robot_start": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261129_190604_694534\\demos\\20261129_190611_094597\\episodes\\scene105\\request03\\robot_start.png",
+  "robot_final": "C:\\Users\\lucas\\Downloads\\cafe_project-20261118T022300Z-1-001\\cafe_project\\runs\\improved_20261129_190604_694534\\demos\\20261129_190611_094597\\episodes\\scene105\\request03\\robot_final.png",
+  "summary": {
+    "requests": 1,
+    "by_level": {
+      "L1": {
+        "requests": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      },
+      "L2": {
+        "requests": 0,
+        "successes": 0,
+        "success_rate": null,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      },
+      "L3": {
+        "requests": 0,
+        "successes": 0,
+        "success_rate": null,
+        "model_errors": 0,
+        "other_cup_lifted": 0,
+        "pick_failed": 0,
+        "no_pick": 0
+      }
+    },
+    "interface_valid_requests": 1,
+    "successes": 1,
+    "prediction_seconds": 0.6289833999999246,
+    "robot_seconds": 11.468150099999548
+  }
+}
